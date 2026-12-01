@@ -1,7 +1,7 @@
-from typing_extensions import is_protocol
+from datetime import datetime
 
 from pydantic import BaseModel, Field, ValidationError, model_validator
-from datetime import datetime
+from typing_extensions import is_protocol
 
 
 class SpaceStationModel(BaseModel):
