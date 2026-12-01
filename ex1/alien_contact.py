@@ -11,7 +11,7 @@ class ContactType(str, Enum):
     telepathic = "telepathic"
 
 
-class AlienContactModel(BaseModel):
+class AlienContact(BaseModel):
     contact_id: str = Field(min_length=5, max_length=15)
     timestamp: datetime
     location: str = Field(min_length=3, max_length=100)
@@ -23,19 +23,19 @@ class AlienContactModel(BaseModel):
     is_verified: bool = Field(default=False)
 
     @model_validator(mode="after")
-    def check_contact_id(self) -> "AlienContactModel":
+    def check_contact_id(self) -> "AlienContact":
         if not self.contact_id.startswith("AC"):
             raise ValueError('Contact ID must start "AC"')
         return self
 
     @model_validator(mode="after")
-    def check_physical_contact_is_verified(self) -> "AlienContactModel":
+    def check_physical_contact_is_verified(self) -> "AlienContact":
         if self.contact_type is ContactType.physical and not self.is_verified:
             raise ValueError("Physical contact reports must be verified")
         return self
 
     @model_validator(mode="after")
-    def check_telepathic_contact_witness_count(self) -> "AlienContactModel":
+    def check_telepathic_contact_witness_count(self) -> "AlienContact":
         if (
             self.contact_type is ContactType.telepathic
             and self.witness_count < 3
@@ -46,7 +46,7 @@ class AlienContactModel(BaseModel):
         return self
 
     @model_validator(mode="after")
-    def check_strong_signal_received_message(self) -> "AlienContactModel":
+    def check_strong_signal_received_message(self) -> "AlienContact":
         if self.signal_strength > 7.0 and not self.message_received:
             raise ValueError(
                 "Strong signals (> 7.0) should include received messages"
@@ -54,7 +54,7 @@ class AlienContactModel(BaseModel):
         return self
 
     @model_validator(mode="after")
-    def notify_created(self) -> "AlienContactModel":
+    def notify_created(self) -> "AlienContact":
         print("Valid contact report:")
         print(f"ID: {self.contact_id}")
         print(f"Type: {self.contact_type}")
@@ -70,7 +70,7 @@ class AlienContactModel(BaseModel):
 def alien_contact() -> None:
     print("Alien Contact Log Validation")
     print("======================================")
-    valid_alien_contact = AlienContactModel(
+    valid_alien_contact = AlienContact(
         contact_id="AC_2024_001",
         timestamp=datetime.now(),
         contact_type=ContactType.radio,
@@ -83,7 +83,7 @@ def alien_contact() -> None:
     print("\n======================================")
     print("Expected validation error:")
     try:
-        invalid_lien_contact = AlienContactModel(
+        invalid_lien_contact = AlienContact(
             contact_id="AC_2024_002",
             timestamp=datetime.now(),
             contact_type=ContactType.telepathic,
@@ -91,10 +91,11 @@ def alien_contact() -> None:
             signal_strength=8.5,
             duration_minutes=45,
             witness_count=1,
+            message_received="something...",
         )
     except ValidationError as e:
         for error in e.errors():
-            print(error["msg"])
+            print(error["msg"].removeprefix("Value error, "))
 
 
 if __name__ == "__main__":

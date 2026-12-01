@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field, ValidationError, model_validator
 from typing_extensions import is_protocol
 
 
-class SpaceStationModel(BaseModel):
+class SpaceStation(BaseModel):
     station_id: str = Field(min_length=3, max_length=10)
     name: str = Field(min_length=1, max_length=50)
     crew_size: int = Field(ge=1, le=20)
@@ -15,7 +15,7 @@ class SpaceStationModel(BaseModel):
     notes: str | None = Field(default=None, max_length=200)
 
     @model_validator(mode="after")
-    def notify_created(self) -> "SpaceStationModel":
+    def notify_created(self) -> "SpaceStation":
         print("Valid station created:")
         print(f"ID: {self.station_id}")
         print(f"Name: {self.name}")
@@ -35,7 +35,7 @@ def space_station() -> None:
     print("Space Station Data Validation")
     print("========================================")
 
-    valid_station = SpaceStationModel(
+    valid_station = SpaceStation(
         station_id="ISS001",
         name="International Space Station",
         crew_size=6,
@@ -48,7 +48,7 @@ def space_station() -> None:
     print("\n========================================")
     print("Expected validation Error:")
     try:
-        invalid_station = SpaceStationModel(
+        invalid_station = SpaceStation(
             station_id="ISS002",
             name="International Space Station",
             crew_size=21,
