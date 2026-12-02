@@ -1,7 +1,7 @@
 try:
     from datetime import datetime
 
-    from pydantic import BaseModel, Field, ValidationError, model_validator
+    from pydantic import BaseModel, Field, ValidationError
 except ImportError as e:
     print(f"Module not found: {e}")
     exit()
@@ -17,28 +17,12 @@ class SpaceStation(BaseModel):
     is_operational: bool = Field(default=True)
     notes: str | None = Field(default=None, max_length=200)
 
-    @model_validator(mode="after")
-    def notify_created(self) -> "SpaceStation":
-        print("Valid station created:")
-        print(f"ID: {self.station_id}")
-        print(f"Name: {self.name}")
-        print(f"Crew: {self.crew_size} people")
-        print(f"Power: {self.power_level}%")
-        print(f"Oxygen: {self.oxygen_level}%")
-        if self.is_operational:
-            print("Status: Operational")
-        else:
-            print("Status: Not Operational")
-        if self.notes is not None:
-            print(f"Notes: {self.notes}")
-        return self
-
 
 def main() -> None:
     print("Space Station Data Validation")
     print("========================================")
 
-    SpaceStation(
+    station = SpaceStation(
         station_id="ISS001",
         name="International Space Station",
         crew_size=6,
@@ -48,8 +32,21 @@ def main() -> None:
         is_operational=True,
     )
 
+    print("Valid station created:")
+    print(f"ID: {station.station_id}")
+    print(f"Name: {station.name}")
+    print(f"Crew: {station.crew_size} people")
+    print(f"Power: {station.power_level}%")
+    print(f"Oxygen: {station.oxygen_level}%")
+    if station.is_operational:
+        print("Status: Operational")
+    else:
+        print("Status: Not Operational")
+    if station.notes is not None:
+        print(f"Notes: {station.notes}")
+
     print("\n========================================")
-    print("Expected validation Error:")
+    print("Expected validation error:")
     try:
         SpaceStation(
             station_id="ISS002",

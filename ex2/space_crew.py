@@ -44,11 +44,10 @@ class SpaceMission(BaseModel):
 
     @model_validator(mode="after")
     def check_has_boss(self) -> "SpaceMission":
-        hasboss = False
-        for member in self.crew:
-            if member.rank is Rank.commander or member.rank is Rank.captain:
-                hasboss = True
-        if not hasboss:
+        if not any(
+            member.rank in (Rank.commander, Rank.captain)
+            for member in self.crew
+        ):
             raise ValueError(
                 "Mission must have at least one Commander or Captain"
             )
@@ -74,25 +73,11 @@ class SpaceMission(BaseModel):
             raise ValueError("All crew members must be active")
         return self
 
-    @model_validator(mode="after")
-    def notify_created(self) -> "SpaceMission":
-        print("Valid mission created:")
-        print(f"Mission: {self.mission_name}")
-        print(f"ID: {self.mission_id}")
-        print(f"Destination: {self.destination}")
-        print(f"Duration: {self.duration_days} days")
-        print(f"Budget: ${self.budget_millions}M")
-        print(f"Crew size: {len(self.crew)}")
-        print("Crew members:")
-        for member in self.crew:
-            print(f"- {member.name} ({member.rank}) - {member.specialization}")
-        return self
-
 
 def space_crew() -> None:
     print("Space Mission Crew Validation")
     print("======================================")
-    SpaceMission(
+    mission = SpaceMission(
         mission_name="Mars Colony Establishment",
         mission_id="M2024_MARS",
         destination="Mars",
@@ -129,6 +114,17 @@ def space_crew() -> None:
             ),
         ],
     )
+
+    print("Valid mission created:")
+    print(f"Mission: {mission.mission_name}")
+    print(f"ID: {mission.mission_id}")
+    print(f"Destination: {mission.destination}")
+    print(f"Duration: {mission.duration_days} days")
+    print(f"Budget: ${mission.budget_millions}M")
+    print(f"Crew size: {len(mission.crew)}")
+    print("Crew members:")
+    for member in mission.crew:
+        print(f"- {member.name} ({member.rank}) - {member.specialization}")
 
     print("\n======================================")
     print("Expected validation error:")

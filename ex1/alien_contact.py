@@ -57,24 +57,11 @@ class AlienContact(BaseModel):
             )
         return self
 
-    @model_validator(mode="after")
-    def notify_created(self) -> "AlienContact":
-        print("Valid contact report:")
-        print(f"ID: {self.contact_id}")
-        print(f"Type: {self.contact_type}")
-        print(f"Location: {self.location}")
-        print(f"Signal: {self.signal_strength}/10")
-        print(f"Duration: {self.duration_minutes} minutes")
-        print(f"Witnesses: {self.witness_count}")
-        if self.message_received:
-            print(f"Message: '{self.message_received}'")
-        return self
-
 
 def alien_contact() -> None:
     print("Alien Contact Log Validation")
     print("======================================")
-    AlienContact(
+    contact = AlienContact(
         contact_id="AC_2024_001",
         timestamp=datetime.now(),
         contact_type=ContactType.radio,
@@ -84,6 +71,16 @@ def alien_contact() -> None:
         witness_count=5,
         message_received="Greetings from Zeta Reticuli",
     )
+
+    print("Valid contact report:")
+    print(f"ID: {contact.contact_id}")
+    print(f"Type: {contact.contact_type}")
+    print(f"Location: {contact.location}")
+    print(f"Signal: {contact.signal_strength}/10")
+    print(f"Duration: {contact.duration_minutes} minutes")
+    print(f"Witnesses: {contact.witness_count}")
+    if contact.message_received:
+        print(f"Message: '{contact.message_received}'")
     print("\n======================================")
     print("Expected validation error:")
     try:
