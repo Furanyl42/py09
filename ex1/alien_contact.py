@@ -1,7 +1,11 @@
-from datetime import datetime
-from enum import Enum
+try:
+    from datetime import datetime
+    from enum import Enum
 
-from pydantic import BaseModel, Field, ValidationError, model_validator
+    from pydantic import BaseModel, Field, ValidationError, model_validator
+except ImportError as e:
+    print(f"Module not found: {e}")
+    exit()
 
 
 class ContactType(str, Enum):

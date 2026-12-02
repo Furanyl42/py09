@@ -1,6 +1,10 @@
-from datetime import datetime
+try:
+    from datetime import datetime
 
-from pydantic import BaseModel, Field, ValidationError, model_validator
+    from pydantic import BaseModel, Field, ValidationError, model_validator
+except ImportError as e:
+    print(f"Module not found: {e}")
+    exit()
 
 
 class SpaceStation(BaseModel):
@@ -30,7 +34,7 @@ class SpaceStation(BaseModel):
         return self
 
 
-def space_station() -> None:
+def main() -> None:
     print("Space Station Data Validation")
     print("========================================")
 
@@ -62,4 +66,4 @@ def space_station() -> None:
 
 
 if __name__ == "__main__":
-    space_station()
+    main()
