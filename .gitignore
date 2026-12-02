@@ -2,6 +2,5 @@ lab/
 generated_data/
 data_generator.py
 data_exporter.py
-data_generator.tar
 __pycache__/
 .mypy_cache/
