@@ -59,7 +59,8 @@ class SpaceMission(BaseModel):
                     experienced_count += 1
             if not experienced_count >= len(self.crew) / 2:
                 raise ValueError(
-                    "Long missions (> 365 days) need 50% experienced crew (5+ years)"
+                    "Long missions (> 365 days) need 50%"
+                    " experienced crew (5+ years)"
                 )
         return self
 
@@ -87,7 +88,7 @@ class SpaceMission(BaseModel):
 def space_crew() -> None:
     print("Space Mission Crew Validation")
     print("======================================")
-    valid_space_mission = SpaceMission(
+    SpaceMission(
         mission_name="Mars Colony Establishment",
         mission_id="M2024_MARS",
         destination="Mars",
@@ -128,7 +129,7 @@ def space_crew() -> None:
     print("\n======================================")
     print("Expected validation error:")
     try:
-        invalid_space_mission = SpaceMission(
+        SpaceMission(
             mission_name="Jupiter Colony Establishment",
             mission_id="M2024_JUPITER",
             destination="Jupiter",

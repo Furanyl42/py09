@@ -70,7 +70,7 @@ class AlienContact(BaseModel):
 def alien_contact() -> None:
     print("Alien Contact Log Validation")
     print("======================================")
-    valid_alien_contact = AlienContact(
+    AlienContact(
         contact_id="AC_2024_001",
         timestamp=datetime.now(),
         contact_type=ContactType.radio,
@@ -83,7 +83,7 @@ def alien_contact() -> None:
     print("\n======================================")
     print("Expected validation error:")
     try:
-        invalid_lien_contact = AlienContact(
+        AlienContact(
             contact_id="AC_2024_002",
             timestamp=datetime.now(),
             contact_type=ContactType.telepathic,

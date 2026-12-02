@@ -1,7 +1,6 @@
 from datetime import datetime
 
 from pydantic import BaseModel, Field, ValidationError, model_validator
-from typing_extensions import is_protocol
 
 
 class SpaceStation(BaseModel):
@@ -35,7 +34,7 @@ def space_station() -> None:
     print("Space Station Data Validation")
     print("========================================")
 
-    valid_station = SpaceStation(
+    SpaceStation(
         station_id="ISS001",
         name="International Space Station",
         crew_size=6,
@@ -48,7 +47,7 @@ def space_station() -> None:
     print("\n========================================")
     print("Expected validation Error:")
     try:
-        invalid_station = SpaceStation(
+        SpaceStation(
             station_id="ISS002",
             name="International Space Station",
             crew_size=21,
